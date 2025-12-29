@@ -9,8 +9,8 @@ from django.utils import timezone
 from django.db.models import Q
 from ..middlewares.authentications import BearerTokenAuthentication
 from ..middlewares.permissions import IsSuperUser
-from ..serializers import ExperimentSerializer, ExperimentImageSerializer, ExperimentCreateSerializer
-from ..models import Experiment, ExperimentImage
+from ..serializers import ExperimentSerializer, ExperimentCreateSerializer
+from ..models import Experiment
     
 @api_view(["POST"])
 @authentication_classes([])
@@ -63,6 +63,30 @@ def fetch_experiments(request):
             "status": status.HTTP_200_OK,
             "message": "Experiments fetched successfully.",
             "data": data
+        }, status=status.HTTP_200_OK)
+
+    except Exception as e:
+        return Response({
+            "status": status.HTTP_500_INTERNAL_SERVER_ERROR,
+            "message": str(e)
+        }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def fetch_categories(request):
+    try:
+        categories = []
+        for value, label in Experiment.CATEGORY_CHOICES:
+            categories.append({
+                "value": value,
+                "label": label
+            })
+
+        return Response({
+            "status": status.HTTP_200_OK,
+            "message": "Categories fetched successfully.",
+            "data": categories
         }, status=status.HTTP_200_OK)
 
     except Exception as e:

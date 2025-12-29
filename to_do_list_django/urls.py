@@ -5,7 +5,7 @@ from django.conf.urls.static import static
 from .views.user_view import create_user, fetch_users, fetch_user, update_user, delete_users
 from .views.authentication_view import login, refresh_token, logout, reset_password, activate_users
 from .views.to_do_view import create_to_do, fetch_to_dos, fetch_to_do, update_to_do, delete_to_dos
-from .views.experiment_view import fetch_experiments, create_experiment
+from .views.experiment_view import fetch_experiments, create_experiment, fetch_categories
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -32,6 +32,7 @@ urlpatterns = [
     # Experiments
     path('api/to-do-list-django/v1/experiment/fetch', fetch_experiments),
     path('api/to-do-list-django/v1/experiment/create', create_experiment),
+    path('api/to-do-list-django/v1/experiment/fetch-category', fetch_categories),
 ]
 
 if settings.DEBUG:
