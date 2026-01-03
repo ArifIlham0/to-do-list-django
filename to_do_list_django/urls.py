@@ -2,20 +2,19 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from .views.user_view import create_user, fetch_users, fetch_user, update_user, delete_users
+from rest_framework.routers import DefaultRouter
+from .views.user_view import UserViewSet
 from .views.authentication_view import login, refresh_token, logout, reset_password, activate_users
 from .views.to_do_view import create_to_do, fetch_to_dos, fetch_to_do, update_to_do, delete_to_dos
 from .views.experiment_view import fetch_experiments, create_experiment, fetch_categories
 
+router = DefaultRouter()
+router.register(r"api/to-do-list-django/v1/user", UserViewSet, basename="user")
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
-    # Users
-    path('api/to-do-list-django/v1/user/create', create_user),
-    path('api/to-do-list-django/v1/user/fetch', fetch_users),
-    path('api/to-do-list-django/v1/user/fetch-by-id/<int:id>', fetch_user),
-    path('api/to-do-list-django/v1/user/update/<int:id>', update_user),
-    path('api/to-do-list-django/v1/user/delete', delete_users),
+    path('', include(router.urls)),
     # Authentication
     path('api/to-do-list-django/v1/authentication/login', login),
     path('api/to-do-list-django/v1/authentication/refresh-token', refresh_token),
